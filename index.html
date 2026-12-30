@@ -440,9 +440,17 @@
               </select>
             </div>
           </div>
-          <div class="px-4 py-2 bg-slate-50 border-b border-slate-100 flex items-center justify-between text-xs text-slate-500">
+        <div class="px-4 py-2 bg-slate-50 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
             <span id="bank-table-meta">Menampilkan 0 soal</span>
-            <button id="load-starter-btn" type="button" class="font-semibold text-blue-700 hover:underline">Muat 3 Soal Contoh</button>
+            <div class="flex items-center gap-3">
+              <select id="bank-page-size" class="border border-slate-300 rounded-lg px-2.5 py-1 text-xs bg-white font-medium text-slate-700">
+                <option value="15">15 / hal</option>
+                <option value="30" selected>30 / hal</option>
+                <option value="50">50 / hal</option>
+                <option value="100">100 / hal</option>
+              </select>
+              <button id="load-starter-btn" type="button" class="font-semibold text-blue-700 hover:underline">Muat 3 Soal Contoh</button>
+            </div>
           </div>
           <div class="overflow-x-auto max-h-[55vh] thin-scroll">
             <table class="w-full text-left text-xs">
@@ -455,6 +463,7 @@
               <tbody id="bank-table-body" class="divide-y divide-slate-100"></tbody>
             </table>
           </div>
+          <div id="bank-pagination" class="hidden px-4 py-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3"></div>
         </div>
       </section>
 
@@ -729,6 +738,7 @@
       settings: { name: "Peserta CPNS", pgPreset: "umum", duration: 100, shortcuts: true, gsheetUrl: DEFAULT_GSHEET_URL, gsheetAutoSave: true },
       auth: { token: "", user: null, demoMode: false, usersList: [] },
       exam: { active: false, mode: "full", participantName: "Peserta CPNS", questions: [], answers: {}, flags: {}, currentIndex: 0, durationSeconds: 6000, remainingSeconds: 6000, timerId: null, pgPreset: "umum", instantFeedback: false },
+     bankPage: 1, bankPageSize: 30,
       studyPage: 1, studyPageSize: 20,
       lastResult: null, reviewFilter: "ALL", charts: { dashBank: null, dashTrend: null, score: null }, confirmCallback: null
     };
@@ -967,19 +977,92 @@
       if (list.includes(prev)) sel.value = prev;
     }
 
+    function getBankPageNumbers(current, totalPages) {
+      if (totalPages <= 7) return Array.from({ length: totalPages }, (_, i) => i + 1);
+      const pages = [1];
+      const start = Math.max(2, current - 1);
+      const end = Math.min(totalPages - 1, current + 1);
+      if (start > 2) pages.push("...");
+      for (let p = start; p <= end; p++) pages.push(p);
+      if (end < totalPages - 1) pages.push("...");
+      pages.push(totalPages);
+      return pages;
+    }
+
+    function renderBankPagination(totalItems, totalPages, startIdx, endIdx) {
+      const pagEl = document.getElementById("bank-pagination");
+      if (!pagEl) return;
+      if (totalItems === 0 || totalPages <= 1) {
+        pagEl.classList.add("hidden");
+        pagEl.innerHTML = "";
+        return;
+      }
+
+      const cur = state.bankPage;
+      const pageNums = getBankPageNumbers(cur, totalPages);
+
+      pagEl.classList.remove("hidden");
+      pagEl.innerHTML = `
+        <div class="text-xs text-slate-500">
+          Baris <span class="font-semibold text-slate-700">${startIdx + 1}–${endIdx}</span> dari <span class="font-semibold text-slate-700">${totalItems}</span> soal · Hal <span class="font-semibold text-slate-700">${cur}</span> / ${totalPages}
+        </div>
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button type="button" data-bank-page="${cur - 1}" ${cur <= 1 ? "disabled" : ""} class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-40 text-xs font-semibold text-slate-700">← Prev</button>
+          ${pageNums.map(p => p === "..."
+            ? `<span class="px-2 text-xs text-slate-400">…</span>`
+            : `<button type="button" data-bank-page="${p}" class="min-w-[34px] h-8 px-2.5 rounded-xl text-xs font-semibold border transition ${p === cur ? "bg-blue-700 text-white border-blue-700" : "bg-white text-slate-700 border-slate-300 hover:bg-slate-50"}">${p}</button>`
+          ).join("")}
+          <button type="button" data-bank-page="${cur + 1}" ${cur >= totalPages ? "disabled" : ""} class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-40 text-xs font-semibold text-slate-700">Next →</button>
+        </div>
+      `;
+
+      pagEl.querySelectorAll("[data-bank-page]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = parseInt(btn.getAttribute("data-bank-page"), 10);
+          if (isNaN(target) || target < 1 || target > totalPages || target === state.bankPage) return;
+          state.bankPage = target;
+          renderBankView();
+          document.getElementById("view-bank").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+    }
+
     function renderBankView() {
       syncGlobalCounters(); populateSelectSubcats("bank-filter-cat", "bank-filter-subcat");
       const kw = (document.getElementById("bank-search-input").value || "").trim().toLowerCase(), cat = document.getElementById("bank-filter-cat").value, sub = document.getElementById("bank-filter-subcat").value, diff = document.getElementById("bank-filter-diff").value;
       const filtered = state.bank.filter(q => (cat === "ALL" || q.kategori === cat) && (sub === "ALL" || q.subkategori === sub) && (diff === "ALL" || q.tingkatKesulitan === diff) && (!kw || `${q.id} ${q.pertanyaan} ${q.subkategori} ${(q.tags || []).join(" ")}`.toLowerCase().includes(kw)));
-      document.getElementById("bank-table-meta").textContent = `Menampilkan ${Math.min(filtered.length, 150)} dari ${filtered.length} soal`;
+
+      const pageSizeEl = document.getElementById("bank-page-size");
+      const pageSize = pageSizeEl ? (parseInt(pageSizeEl.value, 10) || state.bankPageSize || 30) : (state.bankPageSize || 30);
+      state.bankPageSize = pageSize;
+
+      const totalItems = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+      if (state.bankPage > totalPages) state.bankPage = totalPages;
+      if (state.bankPage < 1) state.bankPage = 1;
+
+      const startIdx = (state.bankPage - 1) * pageSize;
+      const endIdx = Math.min(totalItems, startIdx + pageSize);
+      const slice = filtered.slice(startIdx, endIdx);
+
+      document.getElementById("bank-table-meta").textContent = totalItems
+        ? `Menampilkan ${startIdx + 1}–${endIdx} dari ${totalItems} soal`
+        : "Menampilkan 0 soal";
+
       const tbody = document.getElementById("bank-table-body");
-      if (!filtered.length) { tbody.innerHTML = `<tr><td colspan="6" class="px-4 py-8 text-center text-slate-400">Tidak ada soal yang cocok.</td></tr>`; return; }
-      tbody.innerHTML = filtered.slice(0, 150).map(q => {
+      if (!slice.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="px-4 py-8 text-center text-slate-400">Tidak ada soal yang cocok.</td></tr>`;
+        renderBankPagination(0, 1, 0, 0);
+        return;
+      }
+      tbody.innerHTML = slice.map(q => {
         const badge = q.kategori === "TWK" ? "bg-blue-100 text-blue-800" : q.kategori === "TIU" ? "bg-indigo-100 text-indigo-800" : "bg-emerald-100 text-emerald-800";
         return `<tr class="hover:bg-slate-50"><td class="px-4 py-2.5 font-mono text-[11px] text-slate-500">${escapeHtml(q.id)}</td><td class="px-4 py-2.5"><span class="text-[10px] font-bold px-2 py-0.5 rounded ${badge}">${escapeHtml(q.kategori)}</span></td><td class="px-4 py-2.5 text-slate-700">${escapeHtml(q.subkategori)}</td><td class="px-4 py-2.5 text-slate-800 max-w-md">${escapeHtml(q.pertanyaan.length > 78 ? q.pertanyaan.slice(0, 78) + "…" : q.pertanyaan)}</td><td class="px-4 py-2.5 text-center capitalize">${escapeHtml(q.tingkatKesulitan)}</td><td class="px-4 py-2.5 text-right space-x-2"><button type="button" data-preview-id="${escapeHtml(q.id)}" class="text-blue-700 hover:underline font-semibold">Lihat</button><button type="button" data-del-id="${escapeHtml(q.id)}" class="text-rose-600 hover:underline">Hapus</button></td></tr>`;
       }).join("");
       tbody.querySelectorAll("[data-preview-id]").forEach(btn => btn.addEventListener("click", () => openQuestionPreview(btn.getAttribute("data-preview-id"))));
       tbody.querySelectorAll("[data-del-id]").forEach(btn => btn.addEventListener("click", () => { const id = btn.getAttribute("data-del-id"); state.bank = state.bank.filter(x => x.id !== id); persistBank(); renderBankView(); }));
+
+      renderBankPagination(totalItems, totalPages, startIdx, endIdx);
     }
 
     function openQuestionPreview(id) {
@@ -1346,7 +1429,14 @@
       ["dragleave", "drop"].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove("drop-active"); }));
       dz.addEventListener("drop", e => handleFiles(e.dataTransfer.files));
 
-      ["bank-search-input", "bank-filter-cat", "bank-filter-subcat", "bank-filter-diff"].forEach(id => document.getElementById(id).addEventListener(id === "bank-search-input" ? "input" : "change", renderBankView));
+    ["bank-search-input", "bank-filter-cat", "bank-filter-subcat", "bank-filter-diff"].forEach(id => document.getElementById(id).addEventListener(id === "bank-search-input" ? "input" : "change", () => {
+        state.bankPage = 1;
+        renderBankView();
+      }));
+      document.getElementById("bank-page-size").addEventListener("change", () => {
+        state.bankPage = 1;
+        renderBankView();
+      });
       document.getElementById("export-bank-btn").addEventListener("click", () => downloadJson({ formatVersion: "1.0.0", questions: state.bank }, "bank_soal_skd_export.json"));
       document.getElementById("clear-bank-btn").addEventListener("click", () => openConfirm({ title: "Kosongkan Bank Soal?", message: "Semua soal lokal akan dihapus.", okLabel: "Kosongkan", onConfirm: () => { state.bank = []; state.isStarter = false; state.qcStatus = ""; persistBank(); renderBankView(); } }));
       const reloadStarter = () => { state.bank = [...STARTER_QUESTIONS]; state.isStarter = true; state.qcStatus = ""; persistBank(); syncGlobalCounters(); renderBankView(); };
