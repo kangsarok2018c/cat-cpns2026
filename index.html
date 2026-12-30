@@ -743,11 +743,11 @@
       lastResult: null, reviewFilter: "ALL", charts: { dashBank: null, dashTrend: null, score: null }, confirmCallback: null
     };
 
-    function sanitizeImageUrl(url) {
+   function sanitizeImageUrl(url) {
       const raw = String(url || "").trim();
       if (!raw) return "";
       if (/^https:\/\//i.test(raw)) return raw;
-      if (/^data:image\/(png|jpe?g|webp|gif);base64,[a-z0-9+/=\s]+$/i.test(raw)) return raw;
+      if (/^data:image\/(png|jpe?g|webp|gif|svg\+xml);base64,[a-z0-9+/=\s]+$/i.test(raw)) return raw;
       return "";
     }
     function escapeHtml(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
