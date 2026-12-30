@@ -1227,7 +1227,7 @@
       tabL.onclick = () => { tabL.className = "py-2 rounded-xl text-sm font-semibold bg-white text-blue-800 shadow-xs"; tabR.className = "py-2 rounded-xl text-sm font-semibold text-slate-600"; document.getElementById("login-form").classList.remove("hidden"); document.getElementById("register-form").classList.add("hidden"); document.getElementById("auth-alert").classList.add("hidden"); };
       tabR.onclick = () => { tabR.className = "py-2 rounded-xl text-sm font-semibold bg-white text-emerald-700 shadow-xs"; tabL.className = "py-2 rounded-xl text-sm font-semibold text-slate-600"; document.getElementById("register-form").classList.remove("hidden"); document.getElementById("login-form").classList.add("hidden"); document.getElementById("auth-alert").classList.add("hidden"); };
 
-      document.getElementById("auth-demo-btn").onclick = () => { state.auth.demoMode = true; state.auth.user = { userId: "DEMO", nama: state.settings.name || "Peserta Demo", role: "demo", status: "ACTIVE" }; authGate.classList.add("hidden"); applyRoleUI(); doNavigate("dashboard"); showToast("Masuk Mode Demo Lokal.", "info"); };
+
       document.getElementById("login-form").onsubmit = async e => {
         e.preventDefault();
         try {
