@@ -109,7 +109,7 @@
 
     <!-- 2. HALAMAN LOGIN -->
     <div id="login-page" class="hidden min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950">
-      <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden fade-in">
+      <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden fade-in my-6">
         <div class="bg-gradient-to-r from-blue-800 to-indigo-800 text-white p-6 text-center">
           <h2 class="text-xl font-bold tracking-tight">Masuk Akun Peserta</h2>
           <p class="text-xs text-blue-100 mt-1">CAT SKD CPNS 2026/2027</p>
@@ -127,18 +127,21 @@
             </div>
             <button id="login-submit-btn" type="submit" class="w-full py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-sm transition">Masuk Akun</button>
           </form>
+
           <div class="pt-3 border-t border-slate-100 text-center space-y-2 text-xs">
             <p class="text-slate-600">Belum punya akun? <button id="go-to-register-btn" type="button" class="font-bold text-emerald-700 hover:underline">Daftar Peserta Baru</button></p>
             <p><button id="login-go-payment-btn" type="button" class="font-semibold text-indigo-700 hover:underline">Sudah daftar? Konfirmasi Pembayaran</button></p>
             <button id="login-back-landing-btn" type="button" class="text-slate-500 hover:text-slate-800 font-medium">← Kembali ke Beranda</button>
           </div>
-          <div style="margin-top:16px;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;">
-            <h4 style="margin:0 0 8px 0;">Cek Status Akun &amp; Pembayaran</h4>
-            <div style="display:flex;gap:8px;">
-              <input id="check-status-input" type="text" placeholder="Username / Email / Kode Reg" style="flex:1;min-width:0;padding:8px;border:1px solid #cbd5e1;border-radius:8px;">
-              <button type="button" id="btn-check-status" class="btn btn-primary">Cek</button>
+
+          <!-- B. Panel Cek Status Akun & Pembayaran -->
+          <div class="mt-4 p-3.5 border border-slate-200 rounded-2xl bg-slate-50 space-y-2">
+            <h4 class="text-xs font-bold text-slate-800">Cek Status Akun &amp; Pembayaran</h4>
+            <div class="flex gap-2">
+              <input id="check-status-input" type="text" placeholder="Username / Email / Kode Reg" class="flex-1 border border-slate-300 rounded-xl px-3 py-2 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-blue-600">
+              <button type="button" id="btn-check-status" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold shrink-0">Cek</button>
             </div>
-            <div id="check-status-result" style="margin-top:8px;font-size:13px;"></div>
+            <div id="check-status-result" class="text-xs text-slate-600"></div>
           </div>
         </div>
       </div>
@@ -146,7 +149,7 @@
 
     <!-- 3. HALAMAN PENDAFTARAN -->
     <div id="register-page" class="hidden min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-950">
-      <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden fade-in">
+      <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden fade-in my-6">
         <div class="bg-gradient-to-r from-emerald-700 to-teal-700 text-white p-6 text-center">
           <h2 class="text-xl font-bold tracking-tight">Daftar Peserta Baru</h2>
           <p class="text-xs text-emerald-100 mt-1">Lanjutkan pembayaran setelah mendaftar untuk ACC akun</p>
@@ -166,8 +169,10 @@
           <form id="register-form" class="space-y-3">
             <div><label for="reg-nama" class="block text-xs font-semibold text-slate-700 mb-1">Nama Lengkap</label><input id="reg-nama" type="text" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm" placeholder="Nama lengkap peserta"></div>
             <div><label for="reg-email" class="block text-xs font-semibold text-slate-700 mb-1">Email</label><input id="reg-email" type="email" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm" placeholder="email@contoh.com"></div>
-   <div><label for="reg-wa" class="block text-xs font-semibold text-slate-700 mb-1">Nomor WhatsApp Aktif</label><input id="reg-wa" type="tel" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm" placeholder="Contoh: 081234567890"></div>
-  
+            <div class="field">
+              <label for="reg-wa" class="block text-xs font-semibold text-slate-700 mb-1">Nomor WhatsApp Aktif</label>
+              <input id="reg-wa" type="tel" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm" placeholder="Contoh: 081234567890">
+            </div>
             <div><label for="reg-username" class="block text-xs font-semibold text-slate-700 mb-1">Username</label><input id="reg-username" type="text" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm" placeholder="tanpa spasi, misal: budi2026"></div>
             <div><label for="reg-password" class="block text-xs font-semibold text-slate-700 mb-1">Password (min. 6 karakter)</label><input id="reg-password" type="password" minlength="6" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm" placeholder="Minimal 6 karakter"></div>
             <button id="reg-submit-btn" type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition">Daftar &amp; Lanjut Pembayaran</button>
@@ -188,7 +193,6 @@
           <p class="text-xs text-blue-100 mt-1">Kirim bukti bayar agar Admin dapat segera ACC akun Anda</p>
         </div>
         <div class="p-6 space-y-4">
-          <!-- Ringkasan Harga & Rekening -->
           <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
             <div class="flex items-start justify-between gap-2">
               <div>
@@ -488,29 +492,26 @@
           <div class="bg-slate-100 border border-slate-200 rounded-2xl p-4"><div id="users-count-inactive" class="text-2xl font-bold text-slate-800">0</div><div class="text-xs text-slate-600">Ditolak / Nonaktif</div></div>
         </div>
 
-        <!-- Tabs: Peserta / Pembayaran -->
         <div class="inline-flex p-1 bg-slate-200/70 rounded-2xl gap-1">
           <button id="admin-tab-users" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-blue-800 shadow-xs">Daftar Peserta</button>
           <button id="admin-tab-payments" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600">Verifikasi Pembayaran</button>
         </div>
 
-        <!-- Panel Users -->
         <div id="admin-panel-users" class="bg-white rounded-2xl border overflow-hidden">
           <div class="p-4 border-b flex flex-wrap gap-2">
-            <input id="users-search" type="text" placeholder="Cari nama, username, email..." class="flex-1 min-w-[200px] border rounded-xl px-3.5 py-2 text-xs">
+            <input id="users-search" type="text" placeholder="Cari nama, username, email, WA..." class="flex-1 min-w-[200px] border rounded-xl px-3.5 py-2 text-xs">
             <select id="users-filter-status" class="border rounded-xl px-3 py-2 text-xs bg-white"><option value="ALL">Semua Status</option><option value="PENDING">Menunggu ACC</option><option value="ACTIVE">Aktif</option><option value="REJECTED">Ditolak</option><option value="SUSPENDED">Nonaktif</option></select>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
-              <thead class="bg-slate-50 border-b"><tr><th class="px-4 py-3">Nama</th><th class="px-4 py-3">Username / Email</th><th class="px-4 py-3 text-center">Role</th><th class="px-4 py-3 text-center">Status</th><th class="px-4 py-3 text-right">Aksi</th></tr></thead>
+              <thead class="bg-slate-50 border-b"><tr><th class="px-4 py-3">Nama</th><th class="px-4 py-3">Username / Email / WA</th><th class="px-4 py-3 text-center">Role</th><th class="px-4 py-3 text-center">Status</th><th class="px-4 py-3 text-right">Aksi</th></tr></thead>
               <tbody id="users-table-body" class="divide-y divide-slate-100"></tbody>
             </table>
           </div>
         </div>
 
-        <!-- Panel Payments -->
         <div id="admin-panel-payments" class="hidden bg-white rounded-2xl border overflow-hidden">
-          <div class="p-4 border-b text-xs text-slate-500">Daftar bukti transfer yang diunggah peserta (sinkron dengan tab <code>payments</code> di Google Sheets).</div>
+          <div class="p-4 border-b text-xs text-slate-500">Daftar bukti transfer yang diunggah peserta (sinkron dengan tab <code>pembayaran</code> di Google Sheets).</div>
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
               <thead class="bg-slate-50 border-b"><tr><th class="px-4 py-3">Peserta / Kode</th><th class="px-4 py-3">Pengirim &amp; Metode</th><th class="px-4 py-3 text-center">Nominal</th><th class="px-4 py-3 text-center">Status</th><th class="px-4 py-3 text-right">Aksi</th></tr></thead>
@@ -524,7 +525,6 @@
       <section id="view-settings" class="hidden space-y-6 fade-in">
         <div><h2 class="text-2xl font-bold">Pengaturan Aplikasi &amp; Harga</h2><p class="text-sm text-slate-500">Atur harga paket, diskon, rekening tujuan, dan koneksi database.</p></div>
 
-        <!-- KARTU PENGATURAN HARGA & DISKON -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -811,6 +811,24 @@
     function formatTime(sec) { const s = Math.max(0, Math.floor(sec)); return `${String(Math.floor(s/3600)).padStart(2,"0")}:${String(Math.floor((s%3600)/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`; }
     function downloadJson(obj, filename) { const b = new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" }); const u = URL.createObjectURL(b); const a = document.createElement("a"); a.href = u; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(u); }
     function fileToBase64(file) { return new Promise((resolve, reject) => { const r = new FileReader(); r.onload = () => resolve(String(r.result || "")); r.onerror = reject; r.readAsDataURL(file); }); }
+
+    function buildWaAccLink(user, loginUrl) {
+      let digits = String((user && user.noWa) || "").replace(/[^0-9]/g, "");
+      if (!digits) return "";
+      if (digits.startsWith("0")) digits = "62" + digits.slice(1);
+      if (digits.startsWith("8")) digits = "62" + digits;
+      const text = [
+        `Halo ${user.nama || "Peserta"},`,
+        `Akun CAT SKD CPNS 2026/2027 Anda sudah AKTIF (di-ACC Admin).`,
+        ``,
+        `Username: ${user.username || "-"}`,
+        `Kode Reg: ${user.regCode || "-"}`,
+        `Login di: ${loginUrl || window.location.origin}`,
+        ``,
+        `Mohon simpan kerahasiaan password Anda. Selamat berlatih!`
+      ].join("\n");
+      return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
+    }
 
     function showToast(msg, type = "info") {
       const wrap = document.getElementById("toast-container");
@@ -1106,24 +1124,6 @@
       syncPricingUI();
     }
 
-    function buildWaAccLink(user, loginUrl) {
-      let digits = String(user.noWa || "").replace(/[^0-9]/g, "");
-      if (!digits) return "";
-      if (digits.startsWith("0")) digits = "62" + digits.slice(1);
-      if (digits.startsWith("8")) digits = "62" + digits;
-      const message = [
-        `Halo ${user.nama || "Peserta"},`,
-        "Akun CAT SKD CPNS 2026/2027 Anda sudah AKTIF (di-ACC Admin).",
-        "",
-        `Username: ${user.username || "-"}`,
-        `Kode Reg: ${user.regCode || "-"}`,
-        `Login di: ${loginUrl || window.location.origin}`,
-        "",
-        "Mohon simpan kerahasiaan password Anda. Selamat berlatih!"
-      ].join("\n");
-      return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
-    }
-
     function renderUsersView() {
       const users = state.auth.usersList || [], pays = state.auth.paymentsList || [];
       document.getElementById("users-count-pending").textContent = users.filter(u => u.status === "PENDING").length;
@@ -1133,7 +1133,7 @@
       applyRoleUI();
 
       const kw = (document.getElementById("users-search").value || "").trim().toLowerCase(), sf = document.getElementById("users-filter-status").value;
-      const filtered = users.filter(u => (sf === "ALL" || u.status === sf) && (!kw || `${u.nama} ${u.username} ${u.email}`.toLowerCase().includes(kw)));
+      const filtered = users.filter(u => (sf === "ALL" || u.status === sf) && (!kw || `${u.nama} ${u.username} ${u.email} ${u.noWa || ""}`.toLowerCase().includes(kw)));
       const tbody = document.getElementById("users-table-body");
       tbody.innerHTML = filtered.length ? filtered.map(u => {
         const sBadge = u.status === "ACTIVE" ? "bg-emerald-100 text-emerald-800" : u.status === "PENDING" ? "bg-amber-100 text-amber-800" : "bg-slate-200 text-slate-700";
@@ -1141,15 +1141,19 @@
         if (u.status === "PENDING") { actions.push(`<button type="button" data-u-act="ACTIVE" data-u-id="${escapeHtml(u.userId)}" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-semibold">ACC</button>`, `<button type="button" data-u-act="REJECTED" data-u-id="${escapeHtml(u.userId)}" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 font-semibold">Tolak</button>`); }
         else if (u.status === "ACTIVE" && !isSelf) actions.push(`<button type="button" data-u-act="SUSPENDED" data-u-id="${escapeHtml(u.userId)}" class="text-amber-700">Nonaktifkan</button>`);
         else if (!isSelf) actions.push(`<button type="button" data-u-act="ACTIVE" data-u-id="${escapeHtml(u.userId)}" class="text-emerald-700 font-semibold">Aktifkan</button>`);
-        if (!isSelf) actions.push(`<button type="button" data-u-del="${escapeHtml(u.userId)}" class="text-rose-600">Hapus</button>`);
         const waUrl = buildWaAccLink(u, window.location.origin);
-        const waBtn = waUrl ? `<a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener" class="btn btn-sm" style="background:#16a34a;color:#fff;text-decoration:none;padding:4px 8px;border-radius:6px;">Info WA</a>` : "";
-        if (waBtn && u.status === "ACTIVE") actions.push(waBtn);
-        return `<tr class="hover:bg-slate-50"><td class="px-4 py-3 font-medium">${escapeHtml(u.nama)}</td><td class="px-4 py-3"><div class="font-mono text-[11px]">${escapeHtml(u.username)}</div><div class="text-[11px] text-slate-400">${escapeHtml(u.email)}</div></td><td class="px-4 py-3 text-center uppercase text-[10px] font-bold">${escapeHtml(u.role)}</td><td class="px-4 py-3 text-center"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${sBadge}">${escapeHtml(u.status)}</span></td><td class="px-4 py-3 text-right space-x-2">${actions.join("")}</td></tr>`;
+        if (waUrl) actions.push(`<a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener" class="inline-block px-2.5 py-1 rounded-lg bg-green-600 hover:bg-green-700 text-white font-semibold no-underline">Info WA</a>`);
+        if (!isSelf) actions.push(`<button type="button" data-u-del="${escapeHtml(u.userId)}" class="text-rose-600">Hapus</button>`);
+        return `<tr class="hover:bg-slate-50"><td class="px-4 py-3 font-medium">${escapeHtml(u.nama)}</td><td class="px-4 py-3"><div class="font-mono text-[11px]">${escapeHtml(u.username)}</div><div class="text-[11px] text-slate-400">${escapeHtml(u.email)}</div>${u.noWa ? `<div class="text-[11px] text-emerald-700 font-mono">${escapeHtml(u.noWa)}</div>` : ""}</td><td class="px-4 py-3 text-center uppercase text-[10px] font-bold">${escapeHtml(u.role)}</td><td class="px-4 py-3 text-center"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${sBadge}">${escapeHtml(u.status)}</span></td><td class="px-4 py-3 text-right space-x-1.5">${actions.join("")}</td></tr>`;
       }).join("") : `<tr><td colspan="5" class="px-4 py-8 text-center text-slate-400">Tidak ada data peserta.</td></tr>`;
 
       tbody.querySelectorAll("[data-u-act]").forEach(btn => btn.addEventListener("click", async () => {
-        try { const d = await apiPost({ action: "updateUserStatus", userId: btn.getAttribute("data-u-id"), status: btn.getAttribute("data-u-act") }); if (!d.ok) throw new Error(d.error); showToast("Status diperbarui.", "success"); await refreshUsersFromServer(); } catch (e) { showToast(e.message, "error"); }
+        try {
+          const d = await apiPost({ action: "updateUserStatus", userId: btn.getAttribute("data-u-id"), status: btn.getAttribute("data-u-act") });
+          if (!d.ok) throw new Error(d.error);
+          showToast(d.emailSent ? "Status diperbarui & email ACC terkirim." : "Status diperbarui.", "success");
+          await refreshUsersFromServer();
+        } catch (e) { showToast(e.message, "error"); }
       }));
       tbody.querySelectorAll("[data-u-del]").forEach(btn => btn.addEventListener("click", () => {
         const userId = btn.getAttribute("data-u-del");
@@ -1158,7 +1162,6 @@
         }});
       }));
 
-      // Render Payments table
       const ptbody = document.getElementById("payments-table-body");
       ptbody.innerHTML = pays.length ? pays.map((p, idx) => {
         const sb = p.status === "VERIFIED" ? "bg-emerald-100 text-emerald-800" : p.status === "WAITING_VERIFY" ? "bg-amber-100 text-amber-800" : "bg-rose-100 text-rose-800";
@@ -1171,11 +1174,15 @@
         if (!p) return;
         try {
           const d = await apiPost({ action: "verifyPayment", paymentId: p.paymentId || "", identifier: p.identifier || p.username || "", status: st, activateUser: st === "VERIFIED" });
-          if (d && d.ok) { showToast(`Pembayaran ${st === "VERIFIED" ? "diverifikasi & akun di-ACC" : "ditolak"}.`, "success"); await refreshUsersFromServer(); return; }
+          if (d && d.ok) {
+            showToast(d.emailSent ? "Pembayaran diverifikasi, akun di-ACC & email terkirim." : `Pembayaran ${st === "VERIFIED" ? "diverifikasi & akun di-ACC" : "ditolak"}.`, "success");
+            await refreshUsersFromServer();
+            return;
+          }
           throw new Error((d && d.error) || "Gagal");
         } catch (e) {
           p.status = st; persistPaymentsLocal(); renderUsersView();
-          showToast("Disimpan lokal (tambahkan action verifyPayment di Code.gs untuk sinkron penuh).", "warning");
+          showToast("Disimpan lokal (pastikan endpoint verifyPayment aktif di Code.gs).", "warning");
         }
       }));
     }
@@ -1367,36 +1374,45 @@
         } catch (err) { showAuthAlert(err.message || "Gagal terhubung ke server.", "error", "login"); }
       };
 
+      // B. Handler Cek Status Akun & Pembayaran
       document.getElementById("btn-check-status")?.addEventListener("click", async () => {
         const input = document.getElementById("check-status-input").value.trim();
         const box = document.getElementById("check-status-result");
-        if (!input) { box.textContent = "Masukkan username, email, atau kode registrasi."; return; }
+        if (!input) {
+          box.innerHTML = `<span class="text-rose-700">Masukkan username, email, atau kode registrasi.</span>`;
+          return;
+        }
         box.textContent = "Memeriksa status...";
         try {
           const res = await apiPost({ action: "checkAccountStatus", identifier: input });
           if (!res.ok) {
-            box.textContent = res.error || "Data tidak ditemukan.";
-            box.style.color = "#b91c1c";
+            box.innerHTML = `<span class="text-rose-700">${escapeHtml(res.error || "Data tidak ditemukan.")}</span>`;
             return;
           }
-          box.style.color = "inherit";
           const label = res.status === "ACTIVE"
-            ? '<strong style="color:#15803d;">AKTIF (Sudah Di-ACC)</strong>'
-            : `<strong>${escapeHtml(res.status || "- ")}</strong>`;
-          box.innerHTML = `<div>Status Akun: ${label}</div><div>Status Bayar: <strong>${escapeHtml(res.paymentStatus || "-")}</strong></div>${res.regCode ? `<div>Kode Reg: <code>${escapeHtml(res.regCode)}</code></div>` : ""}${res.status === "ACTIVE" ? '<div style="margin-top:6px;">Silakan login menggunakan username &amp; password Anda.</div>' : ""}`;
+            ? `<strong class="text-emerald-700">AKTIF (Sudah Di-ACC)</strong>`
+            : `<strong>${escapeHtml(res.status || "PENDING")}</strong>`;
+          box.innerHTML = `
+            <div>Status Akun: ${label}</div>
+            <div>Status Bayar: <strong>${escapeHtml(res.paymentStatus || "UNPAID")}</strong></div>
+            ${res.regCode ? `<div>Kode Reg: <code class="bg-white px-1.5 py-0.5 rounded border">${escapeHtml(res.regCode)}</code></div>` : ""}
+            ${res.status === "ACTIVE" ? `<div class="mt-1 text-emerald-700 font-medium">Silakan login menggunakan username &amp; password Anda.</div>` : ""}
+          `;
         } catch (err) {
-          box.textContent = "Gagal terhubung ke server.";
-          box.style.color = "#b91c1c";
+          box.innerHTML = `<span class="text-rose-700">Gagal terhubung ke server.</span>`;
         }
       });
 
+      // A. Handler Register dengan noWa
       document.getElementById("register-form").onsubmit = async e => {
         e.preventDefault();
-        const username = document.getElementById("reg-username").value.trim();
         const nama = document.getElementById("reg-nama").value.trim();
+        const email = document.getElementById("reg-email").value.trim();
+        const noWa = document.getElementById("reg-wa").value.trim();
+        const username = document.getElementById("reg-username").value.trim();
+        const password = document.getElementById("reg-password").value;
         try {
-          const noWa = document.getElementById("reg-wa").value.trim();
-          const data = await apiPost({ action: "register", nama, email: document.getElementById("reg-email").value.trim(), username, noWa, password: document.getElementById("reg-password").value });
+          const data = await apiPost({ action: "register", nama, email, username, noWa, password });
           if (!data.ok) { showAuthAlert(data.error || "Pendaftaran gagal.", "error", "register"); return; }
           document.getElementById("register-form").reset();
           document.getElementById("pay-identifier").value = username;
@@ -1436,7 +1452,6 @@
           document.getElementById("payment-form").reset();
           showAuthAlert("Bukti pembayaran terkirim! Admin akan memverifikasi dan meng-ACC akun Anda.", "success", "payment");
         } catch (err) {
-          // Simpan lokal sebagai fallback agar tidak hilang saat backend belum diperbarui
           state.auth.paymentsList.unshift({
             paymentId: "PAY-" + Date.now(),
             identifier: document.getElementById("pay-identifier").value.trim(),
@@ -1456,7 +1471,6 @@
 
       document.getElementById("logout-btn").onclick = async () => { if (state.auth.token) { try { await apiPost({ action: "logout" }); } catch (e) {} } performLocalLogout("Anda telah keluar."); };
 
-      // Live preview & save pricing (Admin)
       ["set-package-name", "set-price-original", "set-price-final", "set-discount-label"].forEach(id => {
         document.getElementById(id).addEventListener("input", () => {
           state.settings.pricing = {
@@ -1486,7 +1500,6 @@
         showToast("Harga & pengaturan pembayaran tersimpan!", "success");
       });
 
-      // Tabs Admin: Peserta vs Pembayaran
       const tabU = document.getElementById("admin-tab-users"), tabP = document.getElementById("admin-tab-payments");
       tabU.onclick = () => { tabU.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-blue-800 shadow-xs"; tabP.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600"; document.getElementById("admin-panel-users").classList.remove("hidden"); document.getElementById("admin-panel-payments").classList.add("hidden"); };
       tabP.onclick = () => { tabP.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-indigo-800 shadow-xs"; tabU.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600"; document.getElementById("admin-panel-payments").classList.remove("hidden"); document.getElementById("admin-panel-users").classList.add("hidden"); };
